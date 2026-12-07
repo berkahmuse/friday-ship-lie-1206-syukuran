@@ -12,12 +12,13 @@ ENTRY_TEXT = (
     "It's a tiny diff, so Friday is fine. "
     "The diff touches auth, billing, and the thing nobody owns."
 )
-GATE = {"min": 1, "max": 140}
+GATE_MIN = 1
+GATE_MAX = 140
 
 
 def check(text):
     size = len(text)
-    if not GATE["min"] <= size <= GATE["max"]:
+    if not GATE_MIN <= size <= GATE_MAX:
         raise SystemExit("length %d outside gate" % size)
     if text.strip() != text or not text.strip():
         raise SystemExit("entry is blank or padded")
